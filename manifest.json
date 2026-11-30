@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Portside",
+  "version": "1.0.0",
+  "description": "Launch and monitor your local dev services and LAN devices.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "Portside.Icon.png"
+  },
+  "action": {
+    "default_title": "Portside",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "Portside.Icon.png"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  }
+}

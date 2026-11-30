@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portside - Options</title>
+<link rel="stylesheet" href="popup.css">
+<script src="common.js" defer></script>
+<script src="options.js" defer></script>
+</head>
+<body class="options-page">
+
+<div class="heading">
+  <img src="icon48.png" class="header-icon" alt="">
+  <h1>Portside</h1>
+</div>
+
+<p class="options-description">
+  Manage your local services and LAN devices. Enter a name and full URL, including the port if it has one.
+</p>
+
+<form id="services-form">
+  <table class="options-table">
+    <thead>
+      <tr><th>Service name</th><th>Service URL</th><th>Description</th><th>Category</th><th></th></tr>
+    </thead>
+    <tbody id="service-editor"></tbody>
+  </table>
+
+  <div class="options-actions">
+    <button type="button" id="add-button" class="secondary-button">+ Add service</button>
+    <div class="spacer"></div>
+    <button type="button" id="reset-button" class="secondary-button">Reset defaults</button>
+    <button type="submit" class="primary-button">Save changes</button>
+  </div>
+</form>
+
+<div id="message" class="message" role="status" aria-live="polite"></div>
+
+<div class="options-note">
+  Works with localhost, 127.0.0.1, and LAN addresses (e.g. a printer or router at 192.168.x.x, or name.local).
+  <br>Services are checked every 30 seconds while the launcher popup is open.
+  <br>Configuration is stored locally in Chrome.
+</div>
+
+</body>
+</html>

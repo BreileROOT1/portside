@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portside</title>
+<link rel="stylesheet" href="popup.css">
+<script src="common.js" defer></script>
+<script src="popup.js" defer></script>
+</head>
+<body class="popup-page">
+
+<header class="header">
+  <div class="heading">
+    <img src="icon48.png" class="header-icon" alt="">
+    <h1>Portside</h1>
+  </div>
+  <button id="settings-button" class="icon-button" title="Manage services" aria-label="Manage services">&#9881;</button>
+</header>
+
+<main>
+  <div id="category-tabs" class="category-tabs"></div>
+  <div class="search-bar">
+    <input type="search" id="search-input" placeholder="Filter services..." aria-label="Filter services">
+  </div>
+  <div class="list-header">
+    <span></span><span>Name</span><span>Address</span><span>Info</span><span></span><span></span>
+  </div>
+  <div id="service-list"></div>
+  <div id="empty-state" class="empty-state" hidden>
+    <p>No services configured.</p>
+    <button id="add-services-button">Add services</button>
+  </div>
+</main>
+
+<footer class="footer">
+  <span id="status-summary" aria-live="polite">Checking services...</span>
+  <button id="refresh-button" class="icon-button" title="Refresh statuses" aria-label="Refresh statuses">&#8635;</button>
+</footer>
+
+</body>
+</html>
