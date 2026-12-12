@@ -3,13 +3,14 @@
   "name": "Portside",
   "version": "1.0.0",
   "description": "Launch and monitor your local dev services and LAN devices.",
-  "permissions": ["storage", "tabs"],
-  "host_permissions": ["http://*/*", "https://*/*"],
+  "permissions": ["storage", "tabs", "alarms"],
+  "optional_permissions": ["history"],
+  "host_permissions": ["http://*/*", "https://*/*", "https://raw.githubusercontent.com/*"],
   "icons": {
     "16": "icon16.png",
     "32": "icon32.png",
     "48": "icon48.png",
-    "128": "Portside.Icon.png"
+    "128": "icon_master_new.png"
   },
   "action": {
     "default_title": "Portside",
@@ -18,7 +19,7 @@
       "16": "icon16.png",
       "32": "icon32.png",
       "48": "icon48.png",
-      "128": "Portside.Icon.png"
+      "128": "icon_master_new.png"
     }
   },
   "options_page": "options.html",

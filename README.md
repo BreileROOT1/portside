@@ -19,6 +19,15 @@ Localhost apps, LAN devices, printers, smart home gear — all in one toolbar po
   <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FBreileROOT1%2Fportside%2Fmaster%2F.github%2Fbadges%2Fdays.json&labelColor=1a1b22" alt="Days on GitHub">
 </p>
 
+## Requirements
+
+| Requirement | Notes |
+|---|---|
+| **Chrome 90+** or **Edge 90+** | Any Chromium browser that supports Manifest V3 |
+| **Developer mode** | Only needed during setup (see Install below) |
+| **Internet connection** | To fetch the remote services list once a day |
+| No Python, no build step | — |
+
 ## Install (developer mode)
 
 1. Open `chrome://extensions`
@@ -35,8 +44,9 @@ No build step, no bundler — just open and go.
 | **One-click open** | Opens the service URL in a new tab, or focuses an existing tab already on that origin |
 | **Live status** | Green / red dot per entry, rechecked every 30 seconds |
 | **Auto-discovery** | On first install, probes common gateway IPs and printer hostnames; suggests adding anything that responds |
-| **Port detection** | When you navigate to a new localhost port or LAN address, Portside notices and asks if you want to add it |
-| **50 defaults** | Pre-populated list of the 50 most common local services (dev servers, AI tools, databases, media apps, home automation) |
+| **History scan** | One-time offer to scan your browsing history for localhost and LAN visits you've made before |
+| **Port detection** | When you navigate to a new localhost port or LAN address, Portside notices and silently adds it if it's in the master list, or asks if unknown |
+| **Remote master list** | 50+ known services with names and descriptions, fetched from GitHub daily — when a new service goes live on a known port, Portside adds it automatically with the right name and description |
 | **Favicons** | Pulled automatically, with a fallback icon |
 | **Categories** | Localhost · Network Nodes · Printers · IoT/SmartHome · Media · Computer/Mobile Clients |
 | **Search & filter** | Filter by name, address, or category tab |

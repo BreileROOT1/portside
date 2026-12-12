@@ -1,3 +1,39 @@
+// ── History scan banner ───────────────────────────────────────────────────────
+
+async function checkHistoryBanner() {
+  const data = await chrome.storage.local.get([HISTORY_ASKED_KEY]);
+  if (data[HISTORY_ASKED_KEY]) return; // already asked or done
+
+  const banner     = document.getElementById("history-banner");
+  const scanBtn    = document.getElementById("history-scan-btn");
+  const dismissBtn = document.getElementById("history-dismiss-btn");
+  if (!banner) return;
+
+  banner.hidden = false;
+
+  scanBtn.onclick = async () => {
+    banner.hidden = true;
+    await chrome.storage.local.set({ [HISTORY_ASKED_KEY]: true });
+    scanBtn.disabled = true;
+    scanBtn.textContent = "Scanning…";
+    const result = await chrome.runtime.sendMessage({ action: "scanHistory" });
+    if (result?.error) {
+      banner.hidden = false;
+      banner.querySelector(".suggestion-text").textContent = `History scan: ${result.error}`;
+      return;
+    }
+    const { added = 0, suggested = 0 } = result || {};
+    if (added + suggested > 0) {
+      await checkSuggestions(); // show any new suggestions
+    }
+  };
+
+  dismissBtn.onclick = async () => {
+    banner.hidden = true;
+    await chrome.storage.local.set({ [HISTORY_ASKED_KEY]: true });
+  };
+}
+
 // ── Suggestion banner ─────────────────────────────────────────────────────────
 
 async function checkSuggestions() {
@@ -325,6 +361,7 @@ window.addEventListener("pagehide", () => {
   faviconObjectUrls.clear();
 });
 
+checkHistoryBanner().catch(console.error);
 checkSuggestions().catch(console.error);
 
 renderServices().catch(error => {

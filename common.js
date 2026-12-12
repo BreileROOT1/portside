@@ -76,9 +76,10 @@ const DEFAULT_SERVICES = [
   { name: "VNC",             url: "http://localhost:5900",  description: "VNC remote desktop server",                   category: "Computer/Mobile Clients" },
 ];
 
-const STORAGE_KEY    = "services";
-const PENDING_KEY    = "pending_suggestions";
-const DISMISSED_KEY  = "dismissed_origins";
+const STORAGE_KEY       = "services";
+const PENDING_KEY       = "pending_suggestions";
+const DISMISSED_KEY     = "dismissed_origins";
+const HISTORY_ASKED_KEY = "history_scan_asked";
 
 const REFRESH_INTERVAL = 30000;
 const REQUEST_TIMEOUT  = 1000;
