@@ -73,3 +73,12 @@ input:focus { border-color: var(--accent); }
 .message.error { color: var(--danger); }
 .options-note { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .spinning { animation: none; } }
+
+.suggestion-banner { display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin: 8px 9px 0; border: 1px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 10%, var(--bg)); font-size: 12px; }
+.suggestion-text { flex: 1; color: var(--text); }
+.suggestion-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.suggestion-btn { padding: 4px 10px; border-radius: 5px; border: 1px solid var(--border); font-size: 11px; font-weight: 600; }
+.suggestion-btn--add { background: var(--accent); color: #fff; border-color: var(--accent); }
+.suggestion-btn--add:hover { opacity: 0.85; }
+.suggestion-btn--dismiss { background: transparent; color: var(--muted); }
+.suggestion-btn--dismiss:hover { background: var(--hover); }

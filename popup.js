@@ -1,3 +1,65 @@
+// ── Suggestion banner ─────────────────────────────────────────────────────────
+
+async function checkSuggestions() {
+  const banner   = document.getElementById("suggestion-banner");
+  const textEl   = document.getElementById("suggestion-text");
+  const addBtn   = document.getElementById("suggestion-add");
+  const dismissBtn = document.getElementById("suggestion-dismiss");
+
+  const data = await chrome.storage.local.get([PENDING_KEY, DISMISSED_KEY]);
+  const pending   = Array.isArray(data[PENDING_KEY])   ? data[PENDING_KEY]   : [];
+  const dismissed = Array.isArray(data[DISMISSED_KEY]) ? data[DISMISSED_KEY] : [];
+
+  // Skip suggestions that are already in the services list
+  const services = await getServices();
+  const knownOrigins = new Set(services.map(s => getOrigin(s.url)));
+  const filtered = pending.filter(p => !knownOrigins.has(p.origin));
+
+  if (filtered.length === 0) {
+    banner.hidden = true;
+    await chrome.storage.local.set({ [PENDING_KEY]: [] });
+    try { await chrome.action.setBadgeText({ text: "" }); } catch {}
+    return;
+  }
+
+  const suggestion = filtered[0];
+  const displayName = suggestion.suggestedName || suggestion.origin.replace(/^https?:\/\//, "");
+  textEl.textContent = `New service detected: ${displayName}`;
+  banner.hidden = false;
+
+  const cleanup = () => {
+    addBtn.onclick = null;
+    dismissBtn.onclick = null;
+  };
+
+  addBtn.onclick = async () => {
+    cleanup();
+    const updated = await getServices();
+    updated.push({
+      name:        displayName,
+      url:         suggestion.url,
+      description: "<EDIT TO ADD INFO>",
+      category:    suggestion.suggestedCategory || "Localhost"
+    });
+    await saveServices(updated);
+    const remaining = filtered.slice(1);
+    await chrome.storage.local.set({ [PENDING_KEY]: remaining });
+    if (remaining.length === 0) try { await chrome.action.setBadgeText({ text: "" }); } catch {}
+    checkSuggestions();
+  };
+
+  dismissBtn.onclick = async () => {
+    cleanup();
+    dismissed.push(suggestion.origin);
+    const remaining = filtered.slice(1);
+    await chrome.storage.local.set({ [PENDING_KEY]: remaining, [DISMISSED_KEY]: dismissed });
+    if (remaining.length === 0) try { await chrome.action.setBadgeText({ text: "" }); } catch {}
+    checkSuggestions();
+  };
+}
+
+// ── Service list ──────────────────────────────────────────────────────────────
+
 const serviceList = document.getElementById("service-list");
 const statusSummary = document.getElementById("status-summary");
 const emptyState = document.getElementById("empty-state");
@@ -262,6 +324,8 @@ window.addEventListener("pagehide", () => {
   for (const url of faviconObjectUrls) URL.revokeObjectURL(url);
   faviconObjectUrls.clear();
 });
+
+checkSuggestions().catch(console.error);
 
 renderServices().catch(error => {
   statusSummary.textContent = "Could not load services.";
