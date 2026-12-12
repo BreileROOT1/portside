@@ -12,6 +12,7 @@ Localhost apps, LAN devices, printers, smart home gear — all in one toolbar po
 </p>
 
 <p align="center">
+  <a href="https://github.com/BreileROOT1/portside/stargazers"><img src="https://img.shields.io/github/stars/BreileROOT1/portside?color=5aa9ff&labelColor=1a1b22" alt="GitHub stars"></a>
   <img src="https://img.shields.io/badge/manifest-v3-5aa9ff?labelColor=1a1b22" alt="Manifest V3">
   <img src="https://img.shields.io/badge/browser-Chrome%20%2F%20Edge-5aa9ff?labelColor=1a1b22" alt="Chrome / Edge">
   <img src="https://img.shields.io/badge/license-TBD-5aa9ff?labelColor=1a1b22" alt="License TBD">
