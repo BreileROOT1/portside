@@ -1,0 +1,49 @@
+name: Update days on GitHub badge
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Calculate days since repo creation
+        id: calc
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CREATED=$(gh api /repos/${{ github.repository }} --jq '.created_at')
+          DAYS=$(python3 -c "
+          import datetime
+          dt = datetime.datetime.fromisoformat('$CREATED'.replace('Z','+00:00'))
+          now = datetime.datetime.now(datetime.timezone.utc)
+          print((now - dt).days)
+          ")
+          echo "days=$DAYS" >> $GITHUB_OUTPUT
+
+      - name: Write badge JSON
+        run: |
+          cat > .github/badges/days.json << 'EOF'
+          {
+            "schemaVersion": 1,
+            "label": "days on github",
+            "message": "${{ steps.calc.outputs.days }}",
+            "color": "5aa9ff",
+            "labelColor": "1a1b22"
+          }
+          EOF
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .github/badges/days.json
+          git diff --staged --quiet || git commit -m "chore: update days on github badge [skip ci]"
+          git push
